@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-secondary text-[#c9c1b6] antialiased bg-[#0f0b09];
+    background:
+      radial-gradient(circle at top left, rgba(210, 160, 118, 0.16), transparent 24%),
+      radial-gradient(circle at top right, rgba(186, 122, 73, 0.13), transparent 22%),
+      radial-gradient(circle at bottom, rgba(255, 255, 255, 0.04), transparent 34%),
+      #0f0b09;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-primary text-[#f7f1ea];
+    letter-spacing: -0.04em;
+  }
+
+  ::selection {
+    background: rgba(214, 163, 118, 0.35);
+    color: #fff8f1;
+  }
+}
+
+@layer components {
+  .section-shell {
+    @apply relative mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-block {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .glass-panel {
+    @apply rounded-[28px] border border-white/10 bg-white/[0.04] shadow-[0_18px_70px_rgba(0,0,0,0.28)] backdrop-blur-xl;
+  }
+
+  .section-kicker {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-bold uppercase tracking-[0.32em] text-[#d6a376];
+  }
+
+  .section-kicker::before {
+    content: "";
+    @apply h-px w-10 bg-gradient-to-r from-[#d6a376] to-[#7dc9c0];
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-[#d6a376] px-6 py-3 text-sm font-semibold text-[#16110e] transition hover:-translate-y-0.5 hover:bg-[#e2b98f];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-white/10 bg-white/[0.04] px-6 py-3 text-sm font-semibold text-[#f7f1ea] transition hover:-translate-y-0.5 hover:bg-white/[0.08];
+  }
+
+  .soft-card {
+    @apply rounded-[24px] border border-white/10 bg-white/[0.035] shadow-[0_16px_60px_rgba(0,0,0,0.22)] backdrop-blur-md;
+  }
+}
